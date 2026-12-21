@@ -1,1 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORMA — минималистичный магазин одежды</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">NORMA<span>.</span></a>
+
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#about">О бренде</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+        Корзина <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Новая коллекция • Осень / Зима</p>
+          <h1>Базовый гардероб на каждый день</h1>
+          <p class="hero__subtitle">
+            Лаконичный крой, плотный хлопок и спокойные оттенки.
+            Доставка по всей России от 1 дня с примеркой.
+          </p>
+          <div class="hero__actions">
+            <a href="#catalog" class="btn btn--primary">Смотреть каталог</a>
+            <a href="#about" class="btn btn--ghost">О коллекции</a>
+          </div>
+        </div>
+
+        <div class="hero__card">
+          <div class="hero__badge">Хит сезона</div>
+          <div class="hero__mock">
+            <span>01</span>
+            <strong>Oversize Hoodie</strong>
+            <small>100% хлопок · 420 г/м²</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="advantages" id="advantages">
+      <div class="container advantages__grid">
+        <div class="adv-item">
+          <h3>Бесплатная доставка</h3>
+          <p>При заказе от 5 000 ₽ курьером или до пункта выдачи.</p>
+        </div>
+        <div class="adv-item">
+          <h3>Примерка до оплаты</h3>
+          <p>Оплачивайте только то, что идеально подошло по размеру.</p>
+        </div>
+        <div class="adv-item">
+          <h3>Возврат 30 дней</h3>
+          <p>Простой обмен и возврат без лишних вопросов и комиссий.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Ассортимент</p>
+            <h2>Популярные товары</h2>
+          </div>
+
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="outerwear">Верхняя одежда</button>
+            <button class="filter-btn" data-filter="tops">Худи и футболки</button>
+            <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about__inner">
+        <div>
+          <p class="eyebrow">О бренде</p>
+          <h2>Вещи, которые не выходят из моды</h2>
+          <p>
+            Мы шьём небольшие тиражи из проверенных материалов: плотный футер,
+            натуральный хлопок и шерсть. Каждая вещь сочетается с остальными
+            позициями коллекции, поэтому собирать образы легко.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>4 200+</strong><span>довольных клиентов</span></div>
+          <div class="stat"><strong>4.9 / 5</strong><span>средний рейтинг</span></div>
+          <div class="stat"><strong>1–3 дня</strong><span>быстрая отправка</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <div>
+        <a href="#" class="logo logo--light">NORMA<span>.</span></a>
+        <p class="footer__note">Ежедневно с 10:00 до 22:00</p>
+      </div>
+      <div class="footer__links">
+        <a href="tel:+79990001122">+7 (999) 000-11-22</a>
+        <a href="mailto:hello@norma-shop.ru">hello@norma-shop.ru</a>
+      </div>
+      <p class="footer__copy">© 2026 NORMA</p>
+    </div>
+  </footer>
+
+  <!-- Выдвижная корзина -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Ваша корзина</h3>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Закрыть">✕</button>
+    </div>
+
+    <div class="drawer__body" id="cartItems">
+      <p class="empty-cart">Корзина пока пуста.</p>
+    </div>
+
+    <div class="drawer__foot">
+      <div class="drawer__total">
+        <span>Итого</span>
+        <strong id="cartTotal">0 ₽</strong>
+      </div>
+
+      <form class="order-form" id="orderForm">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Телефон для связи" required>
+        <button type="submit" class="btn btn--primary btn--full">Оформить заказ</button>
+      </form>
+      <p class="order-status" id="orderStatus"></p>
+    </div>
+  </aside>
+
+  <script>
+    const products = [
+      { id: 1, title: 'Худи Heavy Oversize', category: 'tops', price: 4990, tag: 'Хит', code: 'Графит · S–XL', tone: 'tone-1' },
+      { id: 2, title: 'Пальто шерстяное', category: 'outerwear', price: 12990, tag: 'Новинка', code: 'Чёрный · S–L', tone: 'tone-2' },
+      { id: 3, title: 'Футболка Base 240g', category: 'tops', price: 1990, tag: 'База', code: 'Молочный · XS–XL', tone: 'tone-3' },
+      { id: 4, title: 'Шоппер плотный хлопок', category: 'accessories', price: 1490, tag: '', code: 'Графит · One size', tone: 'tone-4' },
+      { id: 5, title: 'Пуховик Matte Short', category: 'outerwear', price: 14500, tag: 'Хит', code: 'Хаки · S–XL', tone: 'tone-5' },
+      { id: 6, title: 'Шапка бини меринос', category: 'accessories', price: 2290, tag: 'Новинка', code: 'Серый · One size', tone: 'tone-6' }
+    ];
+
+    const cart = {};
+    const grid = document.getElementById('productsGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const drawer = document.getElementById('cartDrawer');
+    const overlay = document.getElementById('overlay');
+    const orderStatus = document.getElementById('orderStatus');
+
+    const formatPrice = (n) => n.toLocaleString('ru-RU') + ' ₽';
+
+    function renderProducts(filter = 'all') {
+      const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-card__img ${p.tone}">
+            ${p.tag ? `<span class="tag">${p.tag}</span>` : ''}
+            <span class="product-card__code">${p.title.split(' ')[0]}</span>
+          </div>
+          <div class="product-card__body">
+            <h3>${p.title}</h3>
+            <p class="product-card__meta">${p.code}</p>
+            <div class="product-card__row">
+              <strong class="price">${formatPrice(p.price)}</strong>
+              <button class="btn btn--small" onclick="addToCart(${p.id})">В корзину</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      orderStatus.textContent = '';
+      renderCart();
+      openCart();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const entries = Object.entries(cart);
+      const count = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      cartCount.textContent = count;
+
+      if (!entries.length) {
+        cartItems.innerHTML = '<p class="empty-cart">Корзина пока пуста.</p>';
+        cartTotal.textContent = '0 ₽';
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(item => item.id === Number(id));
+        total += p.price * qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${p.title}</strong>
+              <small>${formatPrice(p.price)}</small>
+            </div>
+            <div class="qty">
+              <button onclick="changeQty(${p.id}, -1)">−</button>
+              <span>${qty}</span>
+              <button onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      cartTotal.textContent = formatPrice(total);
+    }
+
+    function openCart() {
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCart() {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      if (!e.target.matches('.filter-btn')) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderProducts(e.target.dataset.filter);
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!Object.keys(cart).length) {
+        orderStatus.textContent = 'Добавьте хотя бы один товар.';
+        return;
+      }
+      for (const k in cart) delete cart[k];
+      renderCart();
+      e.target.reset();
+      orderStatus.textContent = 'Заявка отправлена! Мы скоро свяжемся с вами.';
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
